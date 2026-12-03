@@ -9,7 +9,7 @@ Gratis is a branded front end for a self-hosted Jellyfin server. Jellyfin stays 
 ## Repo map
 
 - `gratis` is this hub.
-- `gratis-app-tvOS` is the Apple app. It is a fork of `jellyfin/Swiftfin` and builds tvOS, iPhone and iPad from one Xcode project. It stays empty until `apple/bootstrap.sh` runs.
+- `gratis-app-tvOS` is the Apple app. It is a fork of `jellyfin/Swiftfin` and builds tvOS, iPhone and iPad from one Xcode project. The bootstrap created it on 2026-12-02 and all app work happens there.
 - `gratis-app-ios`, `gratis-app-iPadOS` and `gratis-app-macOS` are parked pointers. Do not add code to them.
 - `daylinrockgto-gratis-app-android--tv` is the Android TV app. It waits until the Apple apps ship.
 
@@ -30,7 +30,7 @@ The Apple TV app. Read `docs/TVOS-ROADMAP.md` before planning work. iPhone, iPad
 ## Working in this repo
 
 - Docs are Markdown. Keep each file short and current. Update a doc in the same commit as the decision that changes it.
-- `apple/bootstrap.sh` creates the Apple app repo. Test any change to it with `GRATIS_TEST=1` against a scratch remote before committing.
+- `apple/bootstrap.sh` created the Apple app repo and is kept for reference. Test any change to it with `GRATIS_TEST=1` against a scratch remote before committing.
 - `apple/overlay/` holds the files the bootstrap copies into the Apple app repo. After the bootstrap has run, the copies in the Apple app repo are the live ones. Edit those and leave the overlay as the starting template.
 
 ## Pointers
