@@ -12,8 +12,8 @@ Work the milestones in order. Each one ends with something that runs. Do not sta
 | M3 Server preset | Done |
 | M4 Playback | Closed on 2026-12-05, with two known issues logged |
 | M5 Home | Closed on 2026-12-05 |
-| M6 TestFlight | Not started |
-| M7 iPhone and iPad | Not started |
+| M6 TestFlight | Not started. The Release build runs on the Apple TV. The upload waits for Daylin |
+| M7 iPhone and iPad | Started. Identity is on a draft pull request. Not run signed in |
 
 Done means it was built and run. Where something was checked in the Simulator only, or from the Mac with nobody watching the TV, the status line under the milestone says so. `GRATIS.md` in the Apple app repo holds the detail and is the source of truth.
 
@@ -99,7 +99,7 @@ Known and left, with the numbers in `GRATIS.md`.
 - Single Down presses miss about three times as many screen refreshes on the home page as on upstream's grid. One attempt to lower that did not.
 - For about six seconds after the page shows, while the other rows fill in below the screen, the app misses about a third of its refreshes.
 - One step of check 10 names a film that is not in Continue Watching, so it could not be started from the home page.
-- A Release build has not been run on the Apple TV.
+- The 0.4 second rule for scrolling is met in some runs and not in others. In a third run the same afternoon, one hold along the 57 card row had a gap of 0.578 seconds. M5 was closed on the run that passed.
 
 ## M6 TestFlight
 
@@ -107,13 +107,25 @@ Create the app record, upload a tvOS build and install it from TestFlight on the
 
 Done when the TestFlight build runs on the Apple TV and signs in.
 
-**Status: not started.**
+**Status: not started.** What can be done without the developer account was done on 2026-12-05.
+
+- The Release configuration builds for Apple TV hardware, as version 1.0 build 1. It was installed on the Apple TV, started from its icon and played an episode, driven from the Mac with real remote presses. Nobody watched the TV.
+- The app's name replaced Swiftfin and Jellyfin in the strings still in use in the other 44 languages.
+- About, with the credit to Jellyfin and Swiftfin, opens from Settings while signed in.
+
+Left for Daylin before an upload, with the detail under Release readiness in `GRATIS.md`: whether the app keeps signing out after an hour in the background, the version number, the export compliance answer, the name the server sees, and the privacy answers. The App Store Connect record, the distribution signing and the upload all change the developer account and wait for the go ahead.
 
 ## M7 iPhone and iPad
 
 Repeat M2 to M5 for the `Swiftfin` scheme. Most of the theme and all of the networking are shared, so this is mainly artwork, layout checks and playback tests.
 
-**Status: not started.** The `Swiftfin` scheme is built for the Simulator whenever shared code changes, so it still compiles. It has not been run or branded beyond what the shared code gives it.
+**Status: started on 2026-12-05.** The M2 part is built on the branch `gratis/ios-identity` in the Apple app repo: the name Gratis under the icon, the Gratis icon in place of upstream's six, the bundle identifier in the Release configuration, dark by default, the maker line in settings, and no link to upstream's issue tracker. It builds for the Simulator and ran there on an iPhone as far as the sign in screen, by screenshots. It is pull request 19 in the Apple app repo, a draft, and is not merged. `GRATIS.md` on that branch says what was and was not run.
+
+Open before the rest of M7.
+
+- A signed in run. A new Simulator or device needs one Quick Connect approval from Daylin.
+- No iPhone or iPad is paired with the Mac.
+- How the banner and its trailers should look on a phone and a tablet, and whether trailers play on mobile data, are Daylin's to decide. The home page on iPhone and iPad is still upstream's.
 
 ## Later
 
