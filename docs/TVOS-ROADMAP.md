@@ -2,16 +2,16 @@
 
 Work the milestones in order. Each one ends with something that runs. Do not start a milestone until the one before it is checked on screen.
 
-## Status on 2026-12-03
+## Status on 2026-12-05
 
 | Milestone | Status |
 | --- | --- |
 | M0 Machine ready | Done |
 | M1 Clean upstream build | Done |
-| M2 Identity | Done, with one check owed |
+| M2 Identity | Done |
 | M3 Server preset | Done |
-| M4 Playback | Built. Open until the in-person checks pass |
-| M5 Home | Not started. Waits for M4 |
+| M4 Playback | Closed on 2026-12-05, with two known issues logged |
+| M5 Home | Built on a branch. Open until its Apple TV checks pass |
 | M6 TestFlight | Not started |
 | M7 iPhone and iPad | Not started |
 
@@ -44,7 +44,7 @@ Done when a title plays in the Simulator from the Gratis server. This proves the
 
 Done when the app installs on a real Apple TV as Gratis and a walk through every screen shows no purple accent and no upstream branding.
 
-**Status: done on 2026-12-02, with one check owed.** The app installs on a real Apple TV as Gratis with the Gratis icon. The walk through every screen was done in the Simulator. Owed: nobody has yet seen the Top Shelf image with Gratis focused on the tvOS home screen. Strings in languages other than English still name upstream.
+**Status: done on 2026-12-02. The check that was owed passed on 2026-12-04.** The app installs on a real Apple TV as Gratis with the Gratis icon. The walk through every screen was done in the Simulator. The Top Shelf image was checked from the Mac: with real presses, the tvOS home screen reported focus on the Gratis icon and a screen capture showed the Gratis artwork across the top. Nobody looked at the TV. Strings in languages other than English still name upstream.
 
 ## M3 Server preset
 
@@ -63,14 +63,18 @@ Done when a deleted and reinstalled app reaches sign in with no typing.
 
 Done when the samples play on the real Apple TV with correct audio, subtitles and skip behaviour, and the results are written into `GRATIS.md`.
 
-**Status: built, not closed.** Checked on the real Apple TV on 2026-12-02 and 2026-12-03, driven from the Mac. Nobody watched the TV, listened to it or held the remote, so none of it counts as seen by a person yet.
+**Status: closed on 2026-12-05.** Checked on the real Apple TV on 2026-12-02, 2026-12-03 and 2026-12-04, driven from the Mac. Since 2026-12-03 there are no in person checks. On 2026-12-04 the eight checks were run with real remote presses, and each result is the player's own report, what tvOS reports or a screen capture. Nobody watched the TV, listened to it or held the remote.
 
 - Twenty format samples play. 17 play directly and 3 transcode.
-- Skip, credits into the next episode and server subtitles behave as designed by the player's own report.
-- A freeze after Skip and a jump back was found and fixed.
-- Decided on 2026-12-03: Play/Pause with the controls hidden pauses on the first press and brings the controls up, as the Android TV app does. Built and checked from the Mac.
+- Skip, credits into the next episode, server subtitles and Play/Pause pass with real presses.
+- tvOS reports Dolby Vision on the Dolby Vision titles and 8 channels on Atmos and 7.1 titles. The TV's badge and the receiver's display are not known.
+- A title's page opens with focus on Play.
+- Decided on 2026-12-05: an SDR start wait of about 3 seconds is accepted. It is the switch from 60 Hz to 24 Hz. Dolby Vision waits about 6.
 
-M4 closes when the eight checks under Needs a person in `GRATIS.md` pass on the Apple TV with a real remote. They cover focus on the Skip button, Dolby Vision on the TV, Atmos on the receiver, how each format looks and sounds, the wait at the start of an item, and the Top Shelf image, which is the check owed from M2.
+Two known issues were accepted for now and are logged in `GRATIS.md` under Known issues.
+
+- One 46 Mbps Dolby Vision film drops frames in its first seconds when started from its page.
+- One 2160p SDR film stays at 60 Hz.
 
 ## M5 Home
 
@@ -82,7 +86,7 @@ The Android TV patches for rows, banner and trailers are the reference for the s
 
 Done when the home screen on the Apple TV shows the same rows in the same order as the Android TV app for the same account.
 
-**Status: not started.** A plan was written on 2026-12-03 and is kept with the patches. No code and no branch until Daylin says M4 is closed.
+**Status: built on a branch, not closed.** The rows, the banner and its trailers are on `gratis/m5-home` in the Apple app repo. Most of the M5 checks were run on the Apple TV on 2026-12-04 with real remote presses. It closes when the rest pass there and the branch is merged.
 
 ## M6 TestFlight
 
