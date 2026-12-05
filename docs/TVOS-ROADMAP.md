@@ -11,7 +11,7 @@ Work the milestones in order. Each one ends with something that runs. Do not sta
 | M2 Identity | Done |
 | M3 Server preset | Done |
 | M4 Playback | Closed on 2026-12-05, with two known issues logged |
-| M5 Home | Built on a branch. Open until its Apple TV checks pass |
+| M5 Home | Closed on 2026-12-05 |
 | M6 TestFlight | Not started |
 | M7 iPhone and iPad | Not started |
 
@@ -86,7 +86,20 @@ The Android TV patches for rows, banner and trailers are the reference for the s
 
 Done when the home screen on the Apple TV shows the same rows in the same order as the Android TV app for the same account.
 
-**Status: built on a branch, not closed.** The rows, the banner and its trailers are on `gratis/m5-home` in the Apple app repo. Most of the M5 checks were run on the Apple TV on 2026-12-04 with real remote presses. It closes when the rest pass there and the branch is merged.
+**Status: closed on 2026-12-05.** The rows, the banner and its trailers are on `main` in the Apple app repo. The M5 checks were run on the real Apple TV on 2026-12-04 and 2026-12-05, driven from the Mac with real remote presses. Each result is the app's own report, the player's report, what tvOS reports or a screen capture. Nobody watched the TV, listened to it or held the remote.
+
+- Daylin set the rule for closing on 2026-12-05: check 12 passes, and the repeat of launch, the banner, the rows, scrolling and memory passes. Both did on the build that was merged.
+- The rows and their order come from the server's own list for the account, which is the list the Android TV app reads. The two apps were not put side by side on two screens.
+- The page shows with its top three rows and adds the rest once a card has focus. From Select on the icon to a card in focus was 3.11 and 2.59 seconds.
+- Check 12: with Auto-Play Video Previews off or Reduce Motion on, a banner card stays a still. Both switches were put back as found.
+- Scrolling passes the rule Daylin set: held scrolling is no worse than upstream's Movies grid and no gap is over 0.4 seconds.
+
+Known and left, with the numbers in `GRATIS.md`.
+
+- Single Down presses miss about three times as many screen refreshes on the home page as on upstream's grid. One attempt to lower that did not.
+- For about six seconds after the page shows, while the other rows fill in below the screen, the app misses about a third of its refreshes.
+- One step of check 10 names a film that is not in Continue Watching, so it could not be started from the home page.
+- A Release build has not been run on the Apple TV.
 
 ## M6 TestFlight
 
