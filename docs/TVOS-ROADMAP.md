@@ -12,7 +12,7 @@ Work the milestones in order. Each one ends with something that runs. Do not sta
 | M3 Server preset | Done |
 | M4 Playback | Closed on 2026-12-05, with two known issues logged |
 | M5 Home | Closed on 2026-12-05 |
-| M6 TestFlight | Started on 2026-12-05. Signed and exported. The upload waits for the app record |
+| M6 TestFlight | Done on 2026-12-05. Build 1.0 (1) is in TestFlight for internal testing and runs on the Apple TV, signed in |
 | M7 iPhone and iPad | Started. Identity is on a draft pull request. Not run signed in |
 
 Done means it was built and run. Where something was checked in the Simulator only, or from the Mac with nobody watching the TV, the status line under the milestone says so. `GRATIS.md` in the Apple app repo holds the detail and is the source of truth.
@@ -107,9 +107,11 @@ Create the app record, upload a tvOS build and install it from TestFlight on the
 
 Done when the TestFlight build runs on the Apple TV and signs in.
 
-**Status: started on 2026-12-05, waiting for the app record.** Daylin gave the go ahead that afternoon for the bundle ID, the app record, the distribution signing, the upload and an internal tester. The bundle ID is registered, Xcode made the distribution certificate and the store profile, and the Release build of `main` is archived and exported as version 1.0 build 1. The upload stopped because App Store Connect has no app record, and neither `xcodebuild` nor the API can make one. After the record: the upload, the export compliance answer, an internal testing group, then the install on the Apple TV through TestFlight. The detail is under M6, the first upload in `GRATIS.md`.
+**Status: done on 2026-12-05.** Daylin gave the go ahead that afternoon for the bundle ID, the app record, the distribution signing, the upload and an internal tester. The bundle ID is registered, Xcode made the distribution certificate and the store profile, and the Release build of `main` was archived and exported as version 1.0 build 1. Daylin created the app record, as "Gratis by Daylin Rockwood" because "Gratis" was taken. The name on the Apple TV stays Gratis. The upload went through at 3:25 pm and the build processed in nine minutes. It was installed on the Apple TV through the TestFlight app with real remote presses and opened on the Gratis home page. The user was then deleted on the TV, the server answered the sign out, and Quick Connect signed the app back in. The detail, with the source of each result, is under M6, the first upload in `GRATIS.md`.
 
-Decided the same day: sign out in the background is off by default, the server sees the app as `Gratis tvOS`, the privacy manifest is in, and the App Store privacy answers wait for the decision on a public listing. The export compliance key was not added, because the player's library carries its own TLS and other encryption that is not HTTPS.
+No external testing, no App Review and no public listing were started. Every upload after this one needs a higher build number.
+
+Decided the same day: sign out in the background is off by default, the server sees the app as `Gratis tvOS`, the privacy manifest is in, and the App Store privacy answers wait for the decision on a public listing. The export compliance key is set to no for this first upload, the same as upstream's app with the same player library. It is to be looked at again with the public listing decision, together with the licence of the player's library.
 
 Before that go ahead, what could be done without the developer account was done on 2026-12-05.
 
